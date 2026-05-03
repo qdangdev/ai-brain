@@ -1,0 +1,487 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Knowledge Graph API",
+    "description": "REST API for querying a personal knowledge graph built from markdown notes. Enables watsonx agents to search and retrieve concepts, frameworks, and decision patterns.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "API Support",
+      "url": "https://goofy-line-theft.ngrok-free.dev"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://goofy-line-theft.ngrok-free.dev",
+      "description": "Local development server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Health",
+      "description": "Health check and system status"
+    },
+    {
+      "name": "Nodes",
+      "description": "Query and search knowledge graph nodes"
+    },
+    {
+      "name": "Graph",
+      "description": "Full knowledge graph operations"
+    },
+    {
+      "name": "Ingestion",
+      "description": "Trigger data ingestion pipeline"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "Health check",
+        "description": "Check if the API is running and data is loaded",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "API is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "status": "healthy",
+                  "timestamp": "2026-05-03T06:22:00Z",
+                  "data_file": "knowledge-graph.json",
+                  "data_loaded": true,
+                  "stats": {
+                    "total_nodes": 13,
+                    "total_edges": 1,
+                    "node_types": {
+                      "framework": 8,
+                      "concept": 5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "API is unhealthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nodes": {
+      "get": {
+        "tags": ["Nodes"],
+        "summary": "Query nodes",
+        "description": "Search and filter knowledge graph nodes by type and keyword",
+        "operationId": "queryNodes",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Filter by node type",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["concept", "framework", "mental-model", "decision", "tool", "person", "organization"]
+            },
+            "example": "framework"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "Search keyword (searches in name, content, and tags)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "thinking"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodesResponse"
+                },
+                "example": {
+                  "count": 2,
+                  "nodes": [
+                    {
+                      "id": "94bec2e3-f24e-473a-b4fe-19d3205cff6d",
+                      "name": "First Principles Thinking",
+                      "type": "framework",
+                      "content": "First principles thinking is a reasoning method that breaks down complex problems into their most fundamental truths and builds solutions from the ground up.",
+                      "metadata": {
+                        "level": 1,
+                        "tags": ["decision-making", "mental-models", "problem-solving"],
+                        "date": "2024-01-15",
+                        "word_count": 24
+                      },
+                      "source_file": "sample-framework.md"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/graph": {
+      "get": {
+        "tags": ["Graph"],
+        "summary": "Get full graph",
+        "description": "Retrieve the complete knowledge graph with all nodes and edges",
+        "operationId": "getGraph",
+        "responses": {
+          "200": {
+            "description": "Complete knowledge graph",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphResponse"
+                },
+                "example": {
+                  "version": "1.0",
+                  "generated_at": "2026-05-02T22:46:09.645188",
+                  "stats": {
+                    "total_nodes": 13,
+                    "total_edges": 1,
+                    "node_types": {
+                      "framework": 8,
+                      "concept": 5
+                    }
+                  },
+                  "nodes": [],
+                  "edges": []
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ingest": {
+      "post": {
+        "tags": ["Ingestion"],
+        "summary": "Trigger ingestion",
+        "description": "Trigger the Python ingestion pipeline to process markdown files and update the knowledge graph",
+        "operationId": "triggerIngestion",
+        "requestBody": {
+          "description": "Ingestion configuration (optional)",
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestRequest"
+              },
+              "example": {
+                "input_dir": "inputs",
+                "output_file": "knowledge-graph.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ingestion completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                },
+                "example": {
+                  "status": "success",
+                  "message": "Ingestion pipeline completed successfully",
+                  "stats": {
+                    "total_nodes": 15,
+                    "total_edges": 2,
+                    "node_types": {
+                      "framework": 10,
+                      "concept": 5
+                    }
+                  },
+                  "output": "Processing files...\nGenerated knowledge graph..."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ingestion failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["healthy", "unhealthy"],
+            "description": "Health status of the API"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Current timestamp in ISO 8601 format"
+          },
+          "data_file": {
+            "type": "string",
+            "description": "Name of the data file being used"
+          },
+          "data_loaded": {
+            "type": "boolean",
+            "description": "Whether data has been successfully loaded"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/GraphStats"
+          }
+        },
+        "required": ["status", "timestamp", "data_file", "data_loaded"]
+      },
+      "NodesResponse": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Number of nodes returned"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            }
+          }
+        },
+        "required": ["count", "nodes"]
+      },
+      "Node": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the node"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name or title of the node"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["concept", "framework", "mental-model", "decision", "tool", "person", "organization"],
+            "description": "Type of the node"
+          },
+          "content": {
+            "type": "string",
+            "description": "Main content or description"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/NodeMetadata"
+          },
+          "source_file": {
+            "type": "string",
+            "description": "Source markdown file"
+          }
+        },
+        "required": ["id", "name", "type", "content", "metadata", "source_file"]
+      },
+      "NodeMetadata": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "description": "Heading level in source document"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags associated with the node"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date from frontmatter"
+          },
+          "word_count": {
+            "type": "integer",
+            "description": "Number of words in content"
+          }
+        }
+      },
+      "GraphResponse": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Graph data format version"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the graph was generated"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/GraphStats"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            }
+          }
+        },
+        "required": ["version", "generated_at", "stats", "nodes", "edges"]
+      },
+      "GraphStats": {
+        "type": "object",
+        "properties": {
+          "total_nodes": {
+            "type": "integer",
+            "description": "Total number of nodes in the graph"
+          },
+          "total_edges": {
+            "type": "integer",
+            "description": "Total number of edges in the graph"
+          },
+          "node_types": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Count of nodes by type"
+          }
+        }
+      },
+      "Edge": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Source node name"
+          },
+          "target": {
+            "type": "string",
+            "description": "Target node name"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of relationship"
+          }
+        }
+      },
+      "IngestRequest": {
+        "type": "object",
+        "properties": {
+          "input_dir": {
+            "type": "string",
+            "description": "Directory containing markdown files",
+            "default": "inputs"
+          },
+          "output_file": {
+            "type": "string",
+            "description": "Output JSON file name",
+            "default": "knowledge-graph.json"
+          }
+        }
+      },
+      "IngestResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["success", "error"],
+            "description": "Ingestion status"
+          },
+          "message": {
+            "type": "string",
+            "description": "Status message"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/GraphStats"
+          },
+          "output": {
+            "type": "string",
+            "description": "Pipeline output logs"
+          }
+        },
+        "required": ["status", "message"]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Error message"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the error occurred"
+              }
+            },
+            "required": ["message", "status", "timestamp"]
+          }
+        },
+        "required": ["error"]
+      }
+    }
+  }
+}

@@ -1,0 +1,1344 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-05-02T23:53:49.520002",
+  "stats": {
+    "total_nodes": 73,
+    "total_edges": 1,
+    "node_types": {
+      "entity": 4,
+      "framework": 30,
+      "workflow": 29,
+      "concept": 10
+    }
+  },
+  "nodes": [
+    {
+      "id": "7e87cdc2-ae92-4519-b121-66be51620f33",
+      "name": "My Professional Experiences",
+      "type": "entity",
+      "content": "This note captures key experiences from my career that have shaped how I think about building products and solving problems.",
+      "metadata": {
+        "level": 1,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 20
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "044e9101-9c3f-4131-855b-7cb1bccb1119",
+      "name": "Mortgage Industry Work",
+      "type": "framework",
+      "content": "I spent several years working in the mortgage technology space, which taught me invaluable lessons about complex systems, regulatory constraints, and user experience in high-stakes environments.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 26
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "43408179-b1f4-4a6c-b1fd-f6bebf10363b",
+      "name": "The Loan Origination System Project",
+      "type": "workflow",
+      "content": "**Context**: Led the development of a loan origination system (LOS) that needed to handle the entire mortgage application process from pre-qualification to closing.\n\n**Key Challenges**:\n- Navigating complex regulatory requirements (TRID, RESPA, HMDA)\n- Integrating with 15+ third-party services (credit bureaus, title companies, appraisers)\n- Managing state-specific variations in lending rules\n- Ensuring data accuracy for compliance audits\n\n**What I Learned**:\n\n1. **Complexity Management**: Breaking down a massive system into manageable components is critical. I learned to use [[Domain-Driven Design]] to create clear boundaries between different parts of the system.\n\n2. **Regulatory Constraints as Design Inputs**: Instead of treating regulations as obstacles, I learned to use them as design constraints that actually improve the system. For example, TRID's disclosure timing requirements forced us to build better notification systems.\n\n3. **The Importance of Audit Trails**: In mortgage, everything needs to be traceable. This taught me to build comprehensive logging and audit capabilities from day one, not as an afterthought.\n\n4. **User Experience in Complex Domains**: Mortgage is inherently complex, but that doesn't mean the UX has to be. I learned to hide complexity behind simple interfaces while maintaining power for advanced users.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 191
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "409d23c2-56de-46ea-ab93-ceb77f472f43",
+      "name": "Technical Decisions That Mattered",
+      "type": "framework",
+      "content": "**Event Sourcing for Loan State**: We implemented event sourcing to track every change to a loan application. This was crucial for:\n- Regulatory compliance and audits\n- Debugging issues in production\n- Understanding user behavior patterns\n- Rolling back problematic changes\n\n**Microservices Architecture**: We broke the monolith into services:\n- Document management service\n- Pricing engine\n- Compliance validation service\n- Third-party integration service\n- Notification service\n\nThis allowed teams to work independently and deploy without coordinating releases.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 78
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "9e00d170-2984-4614-86f6-a3b73128c47f",
+      "name": "Mistakes and Lessons",
+      "type": "workflow",
+      "content": "**Mistake #1**: Initially tried to build a generic \"workflow engine\" that could handle any loan type. This was too abstract and slowed us down.\n\n**Lesson**: Start specific, generalize later. Build for the 80% case first, then extend.\n\n**Mistake #2**: Underestimated the complexity of state management across distributed services.\n\n**Lesson**: Invest in proper state management patterns early. We eventually adopted the Saga pattern for distributed transactions.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 65
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "1227900e-0cca-4521-96a5-d241a1cbd921",
+      "name": "Coding Projects",
+      "type": "entity",
+      "content": "Beyond my day job, I've built numerous side projects that taught me different aspects of software development.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 17
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "f408f86b-e216-4d5c-adb6-65aec805a196",
+      "name": "Personal Finance Dashboard",
+      "type": "entity",
+      "content": "**What**: A React-based dashboard that aggregates data from multiple financial accounts and provides insights.\n\n**Tech Stack**: React, Node.js, PostgreSQL, Plaid API\n\n**Key Learnings**:\n- Working with financial APIs and OAuth flows\n- Data visualization with D3.js and Recharts\n- Secure credential storage and encryption\n- Building responsive, mobile-first interfaces\n\n**Interesting Challenge**: Handling different date formats and time zones across various financial institutions. This taught me to always normalize data at the ingestion point.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 73
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "36efa3a1-d94c-4cd3-90c9-bf49eaec9fb3",
+      "name": "AI-Powered Code Review Tool",
+      "type": "framework",
+      "content": "**What**: A tool that uses GPT-4 to review pull requests and suggest improvements.\n\n**Tech Stack**: Python, FastAPI, GitHub API, OpenAI API\n\n**Key Learnings**:\n- Prompt engineering for consistent, useful output\n- Rate limiting and cost management with LLM APIs\n- Integrating with GitHub webhooks\n- Balancing automation with human judgment\n\n**Insight**: AI is great at catching patterns and suggesting improvements, but context is everything. The tool works best when it has access to project-specific guidelines and coding standards.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 78
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "8b63bb87-42d0-457d-9936-a3bd14c61ce9",
+      "name": "Real-Time Collaboration Platform",
+      "type": "concept",
+      "content": "**What**: A collaborative document editor similar to Google Docs, built to understand operational transformation.\n\n**Tech Stack**: Node.js, Socket.io, MongoDB, React\n\n**Key Learnings**:\n- Operational Transformation (OT) algorithms\n- WebSocket management and reconnection logic\n- Conflict resolution in distributed systems\n- Optimistic UI updates\n\n**Biggest Challenge**: Handling network partitions and ensuring eventual consistency. This project deepened my understanding of distributed systems concepts.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 61
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "5d37de37-67f1-4621-906e-1cd9a73c154e",
+      "name": "Cross-Cutting Patterns",
+      "type": "framework",
+      "content": "Across all these experiences, I've noticed recurring patterns in how I approach problems:",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 13
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "376f5667-fbed-4dc8-aca9-64f19b1fda64",
+      "name": "1. Start with the Data Model",
+      "type": "concept",
+      "content": "I always begin by understanding and modeling the data. Good data models make everything else easier. Bad data models create technical debt that's hard to escape.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 26
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "ee809ef6-b8af-4bdc-90ed-43bfc44135ed",
+      "name": "2. Build for Observability",
+      "type": "framework",
+      "content": "Whether it's mortgage compliance or debugging a distributed system, being able to see what's happening is crucial. I now build logging, metrics, and tracing into every project from the start.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 30
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "f3a2ec08-c8a6-4ec7-b4cd-862ac2bbde02",
+      "name": "3. Optimize for Change",
+      "type": "framework",
+      "content": "Requirements will change. Technologies will evolve. I design systems to be modular and loosely coupled so changes in one area don't cascade everywhere.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 23
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "31e25549-344b-48b2-8049-08fc3d5d423c",
+      "name": "4. User Empathy",
+      "type": "concept",
+      "content": "The best technical solution means nothing if users can't or won't use it. I've learned to involve users early and often, especially in complex domains like mortgage.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 27
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "dfc14097-e1ae-4c67-94fd-6cffb764a93e",
+      "name": "5. Incremental Delivery",
+      "type": "concept",
+      "content": "Big bang releases are risky. I prefer to ship small, incremental changes that can be validated quickly. This applies to both features and refactoring.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 24
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "b6a82fa9-7d4f-4d40-bc3c-02d0946f829f",
+      "name": "How These Experiences Shape My Current Work",
+      "type": "framework",
+      "content": "When I approach a new project now, I draw on these experiences:\n\n- **From mortgage work**: I understand complex domains, regulatory constraints, and the importance of audit trails\n- **From side projects**: I'm comfortable with modern web technologies, APIs, and AI integration\n- **From distributed systems**: I think about failure modes, consistency, and observability",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 54
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "48aaa5de-c7d5-4106-80b4-522a57b7bc11",
+      "name": "Related Concepts",
+      "type": "concept",
+      "content": "These experiences connect to several frameworks I use:\n- [[First Principles Thinking]] - Breaking down complex problems\n- [[Systems Thinking]] - Understanding how components interact\n- [[Value Equation]] - Focusing on what creates real value for users",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 37
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "edd5e286-bcbe-4e95-8f6d-e97a912b00a7",
+      "name": "Current Focus",
+      "type": "entity",
+      "content": "Right now, I'm particularly interested in:\n- AI-powered developer tools\n- Knowledge management systems\n- Building products that help people think better\n- Bridging the gap between technical complexity and user simplicity\n\nThese interests are directly informed by my experiences in mortgage (complex domains), coding projects (technical implementation), and a desire to build tools that genuinely help people.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "experience",
+          "mortgage",
+          "fintech",
+          "coding",
+          "projects"
+        ],
+        "date": "2024-01-18",
+        "word_count": 58
+      },
+      "source_file": "my-experiences.md"
+    },
+    {
+      "id": "df0dd3d5-e614-41c7-b690-8bdf473cb6aa",
+      "name": "My Core Frameworks",
+      "type": "framework",
+      "content": "This note captures the key frameworks I use to guide my thinking about value creation and content strategy.",
+      "metadata": {
+        "level": 1,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 18
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "4102ddaf-3306-4eed-bda4-6689a90d2304",
+      "name": "The Value Equation",
+      "type": "framework",
+      "content": "The Value Equation is my go-to framework for evaluating any product, service, or content offering. It helps me understand what truly drives perceived value.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 24
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "67e6569e-f1d5-4710-82c4-3e9d15b366eb",
+      "name": "Formula",
+      "type": "framework",
+      "content": "```\nValue = (Dream Outcome × Perceived Likelihood of Achievement) / (Time Delay × Effort & Sacrifice)\n```",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 18
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "65cb8dea-4307-447f-a732-43be3028ef7e",
+      "name": "Components Explained",
+      "type": "framework",
+      "content": "**Dream Outcome**: What does the customer really want to achieve? Not what they say they want, but the underlying transformation they're seeking.\n\n**Perceived Likelihood**: How confident are they that this will actually work? This is about trust, proof, and credibility.\n\n**Time Delay**: How long until they see results? Faster is almost always better.\n\n**Effort & Sacrifice**: What do they have to give up or do to get the result? Less friction = more value.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 74
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "3c5ca99f-3fa0-4c0d-b833-e13e50b7be53",
+      "name": "How I Apply This",
+      "type": "framework",
+      "content": "When I'm evaluating a new product idea or feature:\n1. First, I identify the true dream outcome (not the surface-level want)\n2. Then I assess what would increase their confidence it will work\n3. I look for ways to reduce time to value\n4. Finally, I ruthlessly eliminate unnecessary effort\n\nThis framework has helped me kill bad ideas early and double down on high-value opportunities.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 65
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "f42ae87c-2353-4ca1-8409-95528f0c21c7",
+      "name": "Related to [[First Principles Thinking]]",
+      "type": "framework",
+      "content": "I often combine this with first principles thinking to question whether the conventional approach actually maximizes the value equation.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 19
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "e1ca40ba-78e4-49b6-b0f4-a3e17a9a2c41",
+      "name": "Content Strategy Framework",
+      "type": "framework",
+      "content": "My approach to content is built on the principle that **content should create value before it extracts value**.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 18
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "f94e2660-0d6e-4e3c-9740-a0cc5c8e54c0",
+      "name": "The Three Pillars",
+      "type": "framework",
+      "content": "1. **Education First**: Teach something genuinely useful\n2. **Entertainment Value**: Make it engaging to consume\n3. **Actionability**: Give clear next steps",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 21
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "db0c9358-4800-4034-aca3-3aa782d56800",
+      "name": "Content Hierarchy",
+      "type": "framework",
+      "content": "I think about content in layers:\n\n```\nTop of Funnel: Awareness & Education\n├── Blog posts, social media, podcasts\n├── Goal: Teach concepts, build trust\n└── Metric: Reach & engagement\n\nMiddle of Funnel: Consideration & Evaluation  \n├── Case studies, detailed guides, webinars\n├── Goal: Demonstrate expertise, show results\n└── Metric: Time spent, return visits\n\nBottom of Funnel: Decision & Action\n├── Product demos, consultations, trials\n├── Goal: Remove friction, enable decision\n└── Metric: Conversion rate\n```",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 76
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "1ccc020c-a9ea-446b-b140-7b18ba7f0af7",
+      "name": "My Content Creation Process",
+      "type": "framework",
+      "content": "When I create content, I always:\n1. Start with the reader's problem or question\n2. Provide context (why this matters)\n3. Teach the framework or concept\n4. Give specific examples\n5. Provide actionable next steps",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 35
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "cfb8198b-c564-4164-8b40-88f3234870b0",
+      "name": "Content Distribution Strategy",
+      "type": "framework",
+      "content": "I believe in the \"Create Once, Distribute Everywhere\" approach:\n- Core content lives in long-form (blog, video, podcast)\n- Break into micro-content for social platforms\n- Repurpose into different formats (text → video → audio)\n- Each piece should stand alone but link to deeper content",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 46
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "66926d5c-8af9-44da-a0f9-de23dd83ba18",
+      "name": "Measuring Success",
+      "type": "framework",
+      "content": "I don't just track vanity metrics. I focus on:\n- **Engagement depth**: Time spent, scroll depth, completion rate\n- **Value indicators**: Saves, shares, return visits\n- **Business impact**: Leads generated, conversions influenced",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 32
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "44a43fe7-0813-47f2-9358-6b9b1e799c86",
+      "name": "Integration with [[Systems Thinking]]",
+      "type": "framework",
+      "content": "Both frameworks benefit from systems thinking - understanding how each component affects the others and optimizing for the whole system, not individual parts.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 23
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "7d738509-ddb6-497a-8a86-0c540aa79a8a",
+      "name": "When I Use These Frameworks",
+      "type": "framework",
+      "content": "**Value Equation**: \n- Product planning and prioritization\n- Feature evaluation\n- Pricing decisions\n- Marketing message development\n\n**Content Strategy**:\n- Planning content calendars\n- Evaluating content performance\n- Training team members\n- Client consulting work",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 35
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "c488ccb3-78a3-42c1-8b4a-2977b08185bf",
+      "name": "Key Insights",
+      "type": "framework",
+      "content": "Over time, I've learned that:\n- The dream outcome is often emotional, not functional\n- Reducing effort is usually more valuable than increasing outcome\n- Content that teaches always outperforms content that sells\n- Distribution matters as much as creation\n- Consistency beats perfection\n\nThese frameworks have become second nature in how I evaluate opportunities and make decisions.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "frameworks",
+          "value-creation",
+          "content-strategy",
+          "business"
+        ],
+        "date": "2024-01-20",
+        "word_count": 58
+      },
+      "source_file": "my-frameworks.md"
+    },
+    {
+      "id": "c2f0c284-4bbf-46cb-bc42-d5977c88a939",
+      "name": "How I Build Products",
+      "type": "workflow",
+      "content": "This note documents my personal workflow for building products, from initial idea to launch. It's evolved over years of building both successful and failed projects.",
+      "metadata": {
+        "level": 1,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 25
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "7678d70c-0913-499c-bfb7-1c90acf007d7",
+      "name": "My Product Development Philosophy",
+      "type": "workflow",
+      "content": "I believe in **building in public, shipping fast, and learning from users**. Perfect is the enemy of shipped.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 18
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "d68d15cc-c880-47ca-a701-9d9f33df097e",
+      "name": "Core Principles",
+      "type": "workflow",
+      "content": "1. **Start with the problem, not the solution**\n2. **Build the smallest thing that could work**\n3. **Get it in front of users as fast as possible**\n4. **Iterate based on real feedback, not assumptions**\n5. **Focus on one thing at a time**",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 43
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "e8d6a347-9269-4e70-b5d9-d7311956f9b5",
+      "name": "The Five-Phase Workflow",
+      "type": "workflow",
+      "content": "",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 0
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "e9bdec8c-d37d-4005-be5f-6f8fe33e24f1",
+      "name": "Phase 1: Problem Discovery & Validation",
+      "type": "workflow",
+      "content": "**Goal**: Understand if there's a real problem worth solving.\n\n**My Process**:\n\n1. **Identify the Problem**\n   - What specific pain point am I addressing?\n   - Who experiences this pain?\n   - How are they solving it today?\n   - Why are current solutions inadequate?\n\n2. **Talk to Potential Users**\n   - I aim for at least 10 conversations\n   - Ask about their current workflow\n   - Listen for workarounds and frustrations\n   - Avoid pitching my solution too early\n\n3. **Validate Problem Severity**\n   - Is this a \"hair on fire\" problem or a \"nice to have\"?\n   - Would they pay to solve this?\n   - How much time/money does it cost them now?\n\n**Decision Point**: Only proceed if I find consistent evidence of a painful problem that people are actively trying to solve.\n\n**Time Investment**: 1-2 weeks",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 130
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "d3bd9a16-68b1-485a-891c-d77c59ff85e5",
+      "name": "Phase 2: Solution Design",
+      "type": "workflow",
+      "content": "**Goal**: Design the simplest solution that addresses the core problem.\n\n**My Process**:\n\n1. **Define the Core Value Proposition**\n   - Using [[Value Equation]], I map out:\n     - Dream outcome for the user\n     - How to increase perceived likelihood of success\n     - Ways to reduce time to value\n     - How to minimize effort required\n\n2. **Sketch the User Journey**\n   - Map out the happy path first\n   - Identify critical decision points\n   - Note where users might get stuck\n   - Design for the 80% use case\n\n3. **Create Low-Fidelity Mockups**\n   - I use Figma or even just pen and paper\n   - Focus on flow, not polish\n   - Show to 3-5 potential users\n   - Iterate based on feedback\n\n4. **Define MVP Scope**\n   - List all possible features\n   - Ruthlessly cut to the minimum viable set\n   - Ask: \"What's the smallest thing that delivers value?\"\n\n**Decision Point**: Can I build this MVP in 2-4 weeks? If not, cut more scope.\n\n**Time Investment**: 1 week",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 159
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "b1c4014a-08aa-4b28-95e2-ee29effd4b3f",
+      "name": "Phase 3: Technical Planning",
+      "type": "workflow",
+      "content": "**Goal**: Plan the technical implementation to enable fast iteration.\n\n**My Process**:\n\n1. **Choose the Tech Stack**\n   - I default to what I know unless there's a compelling reason to learn something new\n   - Prefer boring, proven technologies\n   - Consider: Can I deploy this easily? Can I debug it quickly?\n\n2. **Design the Data Model**\n   - Start with the data model, not the UI\n   - Think about relationships and constraints\n   - Consider future extensibility\n   - Document key decisions\n\n3. **Plan the Architecture**\n   - Keep it simple initially\n   - Identify the critical path\n   - Plan for observability (logging, metrics)\n   - Consider where things might break\n\n4. **Set Up Development Environment**\n   - Version control (Git)\n   - CI/CD pipeline\n   - Staging environment\n   - Error tracking (Sentry or similar)\n\n**My Default Stack** (as of 2024):\n- **Frontend**: React + TypeScript + Tailwind\n- **Backend**: Node.js/Express or Python/FastAPI\n- **Database**: PostgreSQL (relational) or MongoDB (document)\n- **Hosting**: Vercel (frontend) + Railway/Render (backend)\n- **Monitoring**: Sentry for errors, PostHog for analytics\n\n**Time Investment**: 2-3 days",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 168
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "d08e2bfa-cd03-4f61-a704-3285bbe63b44",
+      "name": "Phase 4: Build & Ship MVP",
+      "type": "workflow",
+      "content": "**Goal**: Get a working version in users' hands as fast as possible.\n\n**My Process**:\n\n1. **Week 1: Core Functionality**\n   - Build the absolute minimum to demonstrate value\n   - Focus on the happy path\n   - Skip edge cases for now\n   - No polish, just functionality\n\n2. **Week 2: Make It Usable**\n   - Add basic error handling\n   - Improve UX for critical flows\n   - Add minimal documentation\n   - Set up analytics to track key metrics\n\n3. **Week 3: Polish & Deploy**\n   - Fix obvious bugs\n   - Add loading states and feedback\n   - Write basic onboarding\n   - Deploy to production\n\n4. **Week 4: Get First Users**\n   - Share with the people I talked to in Phase 1\n   - Post in relevant communities\n   - Ask for honest feedback\n   - Watch how people actually use it\n\n**Key Practices**:\n- Commit code daily\n- Deploy to staging continuously\n- Keep a changelog\n- Document decisions in code comments\n\n**Decision Point**: If I can't ship something usable in 4 weeks, the scope is too large.\n\n**Time Investment**: 3-4 weeks",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 172
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "f7b987e5-98f6-4f99-b0a7-e1b60d2643b7",
+      "name": "Phase 5: Learn & Iterate",
+      "type": "workflow",
+      "content": "**Goal**: Understand what's working and what's not, then improve.\n\n**My Process**:\n\n1. **Collect Feedback**\n   - Set up user interviews (weekly)\n   - Monitor analytics for usage patterns\n   - Track support requests and bug reports\n   - Watch session recordings (with permission)\n\n2. **Analyze Usage Data**\n   - What features are people using?\n   - Where do they drop off?\n   - What's the activation rate?\n   - Are people coming back?\n\n3. **Prioritize Improvements**\n   - Fix critical bugs immediately\n   - Improve high-friction points\n   - Add features users explicitly request\n   - Remove features nobody uses\n\n4. **Ship Updates Regularly**\n   - Weekly releases for the first month\n   - Bi-weekly after that\n   - Communicate changes to users\n   - Celebrate wins, learn from failures\n\n**Metrics I Track**:\n- Activation rate (% who complete key action)\n- Retention (Day 1, Day 7, Day 30)\n- Time to value (how long until first success)\n- Feature usage (what people actually use)\n- User feedback sentiment\n\n**Time Investment**: Ongoing",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 156
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "b3646af2-5f84-428c-a488-58643f3b5256",
+      "name": "My Decision-Making Framework",
+      "type": "workflow",
+      "content": "When I'm stuck on a decision during product development, I use this framework:",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 13
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "427989ba-1652-4225-aba3-2621a9d85847",
+      "name": "The Three Questions",
+      "type": "workflow",
+      "content": "1. **Does this help users achieve their goal faster/better?**\n   - If yes → probably worth doing\n   - If no → probably not worth doing\n\n2. **Can I ship this in less than a week?**\n   - If yes → do it now\n   - If no → break it down or defer it\n\n3. **Will I learn something valuable from this?**\n   - If yes → worth the experiment\n   - If no → skip it",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 72
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "5c82ead4-855b-4b67-b832-eefa47f9de05",
+      "name": "When to Pivot vs. Persevere",
+      "type": "workflow",
+      "content": "**Pivot if**:\n- Users aren't engaging after 3 months\n- Feedback consistently points to a different problem\n- I'm not excited about working on it anymore\n- The market has fundamentally changed\n\n**Persevere if**:\n- Some users are getting real value\n- Usage is growing (even if slowly)\n- Feedback is about execution, not the core idea\n- I'm still learning and improving",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 63
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "16a08f95-0817-4c12-883a-89e4adfbec92",
+      "name": "Tools I Use",
+      "type": "workflow",
+      "content": "",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 0
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "bf246bcd-7c5a-45c6-8076-63eff843b686",
+      "name": "Planning & Design",
+      "type": "workflow",
+      "content": "- **Notion**: Product roadmap, user research notes\n- **Figma**: UI/UX design and prototyping\n- **Miro**: User journey mapping, brainstorming",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 19
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "b4c4333b-fb78-475a-b753-e5a8e554cb62",
+      "name": "Development",
+      "type": "workflow",
+      "content": "- **VS Code**: Primary editor\n- **GitHub**: Version control and CI/CD\n- **Cursor/Copilot**: AI-assisted coding\n- **Postman**: API testing",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 19
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "c9f9b1c6-359e-42c9-8ec5-4d1bf6364207",
+      "name": "Deployment & Monitoring",
+      "type": "workflow",
+      "content": "- **Vercel/Railway**: Hosting\n- **Sentry**: Error tracking\n- **PostHog**: Product analytics\n- **Uptime Robot**: Uptime monitoring",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 16
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "81a62c43-681d-4689-ad3d-f9f963718cef",
+      "name": "Communication",
+      "type": "workflow",
+      "content": "- **Loom**: Video updates for users\n- **Discord/Slack**: Community building\n- **Email**: Direct user communication",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 15
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "066287cb-0809-4729-9f5f-5dad83f9fb3c",
+      "name": "Common Pitfalls I've Learned to Avoid",
+      "type": "workflow",
+      "content": "",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 0
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "bf9355f9-407b-4a25-ab0e-14334da45b80",
+      "name": "1. Building in Isolation",
+      "type": "workflow",
+      "content": "**Mistake**: Spending months building without user feedback.\n**Solution**: Share work-in-progress weekly, even if it's rough.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 15
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "0b38fdb1-0018-4744-912a-4927f864ba64",
+      "name": "2. Premature Optimization",
+      "type": "workflow",
+      "content": "**Mistake**: Optimizing performance before having users.\n**Solution**: Make it work, then make it fast (if needed).",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 16
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "081edf3c-66a6-4816-b9e9-49a3b5a30c7d",
+      "name": "3. Feature Creep",
+      "type": "workflow",
+      "content": "**Mistake**: Adding features because they're \"cool\" or \"easy.\"\n**Solution**: Every feature must serve the core value proposition.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 17
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "ed2ddf4e-7342-4944-9f6a-348ce8ca0674",
+      "name": "4. Ignoring Analytics",
+      "type": "workflow",
+      "content": "**Mistake**: Building based on gut feel instead of data.\n**Solution**: Instrument everything, review metrics weekly.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 15
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "825884ea-e143-44c0-bb1e-8bc7bb10654b",
+      "name": "5. Perfect Code Syndrome",
+      "type": "workflow",
+      "content": "**Mistake**: Refactoring endlessly instead of shipping.\n**Solution**: Ship messy code, refactor when it hurts.",
+      "metadata": {
+        "level": 3,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 14
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "6a7b1bd9-7c26-49a3-8c62-015733d22767",
+      "name": "Integration with My Other Frameworks",
+      "type": "workflow",
+      "content": "This workflow integrates several of my core frameworks:\n\n- **[[Value Equation]]**: Used in Phase 2 to design the solution\n- **[[First Principles Thinking]]**: Applied when challenging assumptions about what's necessary\n- **[[Systems Thinking]]**: Helps understand how different parts of the product interact\n- **[[Content Strategy]]**: Informs how I communicate with users and build in public",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 55
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "7a44df42-f26b-4976-887c-1f857d3a0173",
+      "name": "Recent Adaptations",
+      "type": "workflow",
+      "content": "I've recently started incorporating:\n- **AI-assisted coding**: Using Cursor/Copilot to speed up implementation\n- **No-code tools**: For rapid prototyping before writing code\n- **Community-first approach**: Building audience before building product\n- **Async-first communication**: Using Loom and written updates instead of meetings",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 41
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "cf9eeee6-1fa5-4f4d-a72a-2d319e4e6486",
+      "name": "Success Metrics for This Workflow",
+      "type": "workflow",
+      "content": "I consider this workflow successful when:\n- I ship an MVP within 4-6 weeks of starting\n- At least 10 people use the product in the first month\n- I get actionable feedback that improves the product\n- I learn something valuable, even if the product fails\n- I maintain momentum and don't get stuck in analysis paralysis",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 58
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "ee5d988d-69a9-4b89-9cf3-b9ea234edfc8",
+      "name": "Continuous Improvement",
+      "type": "workflow",
+      "content": "This workflow itself is a work in progress. I review and update it quarterly based on:\n- What worked in recent projects\n- New tools and techniques I've learned\n- Feedback from other builders\n- Changes in the technology landscape\n\nThe key is to have a process, but not be dogmatic about it. Adapt based on the specific project and context.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "workflow",
+          "product-development",
+          "process",
+          "methodology"
+        ],
+        "date": "2024-01-22",
+        "word_count": 61
+      },
+      "source_file": "my-workflows.md"
+    },
+    {
+      "id": "cb900529-5ab0-4329-834f-d7496ce3db8e",
+      "name": "First Principles Thinking",
+      "type": "framework",
+      "content": "First principles thinking is a reasoning method that breaks down complex problems into their most fundamental truths and builds solutions from the ground up.",
+      "metadata": {
+        "level": 1,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 24
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "2e83ccbe-c4bd-4d75-821c-0c9622cda909",
+      "name": "Definition",
+      "type": "framework",
+      "content": "A first principle is a foundational proposition or assumption that stands alone and cannot be deduced from any other proposition or assumption. This approach was famously used by Aristotle and later popularized by Elon Musk.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 35
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "7b4ad379-7c4e-4804-ae45-fe840d1aeae2",
+      "name": "Core Concept",
+      "type": "framework",
+      "content": "Instead of reasoning by analogy (doing things because they're similar to what others have done), first principles thinking requires you to break down the problem to its fundamental truths and reason up from there.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 34
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "2cd35c10-1d9f-4acd-a75b-9785eafc95ad",
+      "name": "Steps to Apply",
+      "type": "framework",
+      "content": "1. Identify and define your current assumptions\n2. Break down the problem into its fundamental principles\n3. Create new solutions from scratch based on these principles\n4. Rebuild from the ground up",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 32
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "d8cb6d9d-abd3-4c8e-8ee8-fa19e3377005",
+      "name": "When to Use This Framework",
+      "type": "framework",
+      "content": "I tend to use first principles thinking when:\n- Facing a completely new problem\n- Current solutions seem inefficient\n- Need to innovate rather than iterate\n- Challenging industry assumptions",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 30
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "e8f5f5ac-dc13-4b10-8965-c7c82fecf9d7",
+      "name": "Related Concepts",
+      "type": "framework",
+      "content": "This framework builds on [[Socratic Method]] and complements [[Systems Thinking]]. It's particularly useful in conjunction with [[Design Thinking]].",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 18
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "a908fa50-1aa7-486b-ba49-03397d3bd118",
+      "name": "Example Application",
+      "type": "framework",
+      "content": "When deciding whether to buy or build a solution, I always start by breaking down the actual requirements rather than accepting the conventional wisdom.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 24
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "9e733177-139d-48a3-a253-9993d970912b",
+      "name": "Key Benefits",
+      "type": "framework",
+      "content": "- Enables true innovation\n- Reduces cognitive biases\n- Clarifies thinking process\n- Identifies hidden assumptions",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "decision-making",
+          "mental-models",
+          "problem-solving"
+        ],
+        "date": "2024-01-15",
+        "word_count": 16
+      },
+      "source_file": "sample-framework.md"
+    },
+    {
+      "id": "999a03f5-a9b2-4aac-8f7a-2d93a552f526",
+      "name": "Socratic Method",
+      "type": "concept",
+      "content": "The Socratic Method is a form of cooperative argumentative dialogue between individuals, based on asking and answering questions to stimulate critical thinking.",
+      "metadata": {
+        "level": 1,
+        "tags": [
+          "questioning",
+          "critical-thinking",
+          "philosophy"
+        ],
+        "date": "2024-01-10",
+        "word_count": 22
+      },
+      "source_file": "socratic-method.md"
+    },
+    {
+      "id": "c249567c-d729-4d18-8c81-49edd4061573",
+      "name": "What is the Socratic Method?",
+      "type": "concept",
+      "content": "Named after the classical Greek philosopher Socrates, this method involves asking a series of questions to help a person or group discover their beliefs about a topic and the extent of their knowledge.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "questioning",
+          "critical-thinking",
+          "philosophy"
+        ],
+        "date": "2024-01-10",
+        "word_count": 33
+      },
+      "source_file": "socratic-method.md"
+    },
+    {
+      "id": "7c86cb72-3a85-4540-991e-95dc10b7554a",
+      "name": "Key Principles",
+      "type": "concept",
+      "content": "The method relies on systematic questioning to:\n- Expose contradictions in thinking\n- Clarify concepts and ideas\n- Challenge assumptions\n- Arrive at truth through dialogue",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "questioning",
+          "critical-thinking",
+          "philosophy"
+        ],
+        "date": "2024-01-10",
+        "word_count": 26
+      },
+      "source_file": "socratic-method.md"
+    },
+    {
+      "id": "59c8a0d0-c814-4928-9c48-cffb8421d60e",
+      "name": "Application in Modern Context",
+      "type": "concept",
+      "content": "This questioning technique is widely used in education, law, and problem-solving. It forms the foundation for many critical thinking frameworks, including [[First Principles Thinking]].",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "questioning",
+          "critical-thinking",
+          "philosophy"
+        ],
+        "date": "2024-01-10",
+        "word_count": 24
+      },
+      "source_file": "socratic-method.md"
+    },
+    {
+      "id": "34dcaa27-7c54-4591-99ad-4dddb14bd3b9",
+      "name": "Relationship to Other Methods",
+      "type": "concept",
+      "content": "The Socratic Method shares similarities with [[Design Thinking]] in its iterative questioning approach, though it focuses more on philosophical inquiry than practical problem-solving.",
+      "metadata": {
+        "level": 2,
+        "tags": [
+          "questioning",
+          "critical-thinking",
+          "philosophy"
+        ],
+        "date": "2024-01-10",
+        "word_count": 23
+      },
+      "source_file": "socratic-method.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "99f95d59-56ab-4f5d-aae1-9cf400d6ce26",
+      "source_id": "59c8a0d0-c814-4928-9c48-cffb8421d60e",
+      "target_id": "cb900529-5ab0-4329-834f-d7496ce3db8e",
+      "type": "REFERENCES",
+      "confidence": 1.0
+    }
+  ]
+}
